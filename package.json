@@ -1,0 +1,9 @@
+{
+  "name": "aigameria-voice",
+  "private": true,
+  "type": "module",
+  "description": "The words that are said, written by the AI Studio model.",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
