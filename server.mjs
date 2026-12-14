@@ -104,7 +104,13 @@ async function transcribe(audio, type, language) {
           ],
         },
       ],
-      generationConfig: { temperature: 0, maxOutputTokens: 1024 },
+      generationConfig: {
+        temperature: 0,
+        maxOutputTokens: 1024,
+        // The answer is the words themselves, so no thinking goes before them:
+        // the fastest answer is the whole point of asking the model here.
+        thinkingConfig: { thinkingBudget: 0 },
+      },
     }),
   });
 
@@ -116,6 +122,8 @@ async function transcribe(audio, type, language) {
   const candidate = body && body.candidates && body.candidates[0];
   const parts = (candidate && candidate.content && candidate.content.parts) || [];
   return parts
+    // A thought is not the words that were said.
+    .filter((part) => !part.thought)
     .map((part) => String(part.text || ''))
     .join('')
     .trim();
